@@ -14,7 +14,11 @@
   --good: #7fe0b0;
   --bad: #ff8a8a;
   --radius: 22px;
+  /* Size of the whole app. 1 = original, 0.5 = half. */
+  --scale: 0.5;
 }
+
+.app { zoom: var(--scale); }
 
 * { box-sizing: border-box; min-width: 0; }
 

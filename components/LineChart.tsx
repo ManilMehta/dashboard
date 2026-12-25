@@ -66,7 +66,8 @@ export default function LineChart({
 
   const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
+    // rect is in screen pixels; convert to the chart's own pixels (the app may be zoomed)
+    const mx = (e.clientX - rect.left) * (w / rect.width);
     let best = 0;
     let bd = Infinity;
     points.forEach((p, i) => {
