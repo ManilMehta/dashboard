@@ -1,0 +1,72 @@
+.header {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 36px 16px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.title {
+  font: 800 clamp(38px, 7vw, 60px) / 1.05 var(--font-inter), sans-serif;
+  letter-spacing: -0.025em;
+  margin: 0;
+  background: linear-gradient(180deg, #ffffff 30%, #b9c5ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.year {
+  flex: 1 1 260px;
+  max-width: 400px;
+}
+
+.tabBar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(7, 9, 20, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(170, 185, 255, 0.08);
+  margin-bottom: 8px;
+}
+
+.tabs {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button { flex: none; background: none; border-color: transparent; color: var(--dim); }
+.tabs button:hover { color: var(--ink); }
+.tabs button.active {
+  background: var(--glass-2);
+  border-color: var(--edge);
+  color: var(--ink);
+}
+
+.main {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 10px 16px 32px;
+  transition: opacity 0.2s;
+}
+
+.footer {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 8px 16px 40px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+}
