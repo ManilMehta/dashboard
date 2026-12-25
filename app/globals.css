@@ -14,8 +14,8 @@
   --good: #7fe0b0;
   --bad: #ff8a8a;
   --radius: 22px;
-  /* Size of the whole app. 1 = original, 0.5 = half. */
-  --scale: 0.5;
+  /* Size of the whole app. 1 = original, 0.75 = three quarters. */
+  --scale: 0.75;
 }
 
 .app { zoom: var(--scale); }
