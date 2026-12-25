@@ -1,7 +1,7 @@
 .header {
   max-width: calc(1240px / var(--scale));
   margin: 0 auto;
-  padding: 36px 16px 12px;
+  padding: 40px 16px 20px;
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
@@ -10,13 +10,10 @@
 }
 
 .title {
-  font: 800 clamp(38px, 7vw, 60px) / 1.05 var(--font-inter), sans-serif;
-  letter-spacing: -0.025em;
+  font: 800 clamp(38px, 7vw, 72px) / 1 var(--font-mono);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
   margin: 0;
-  background: linear-gradient(180deg, #ffffff 30%, #b9c5ff);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 .year {
@@ -28,42 +25,49 @@
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgba(7, 9, 20, 0.78);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(170, 185, 255, 0.08);
-  margin-bottom: 8px;
+  background: #000;
+  border-top: 1.5px solid #fff;
+  border-bottom: 1.5px solid #fff;
+  margin-bottom: 22px;
 }
 
 .tabs {
   max-width: calc(1240px / var(--scale));
   margin: 0 auto;
-  padding: 10px 16px;
+  padding: 6px 16px;
   display: flex;
-  gap: 6px;
+  gap: 4px;
   overflow-x: auto;
   scrollbar-width: none;
 }
 .tabs::-webkit-scrollbar { display: none; }
-.tabs button { flex: none; background: none; border-color: transparent; color: var(--dim); }
-.tabs button:hover { color: var(--ink); }
-.tabs button.active {
-  background: var(--glass-2);
-  border-color: var(--edge);
+.tabs button {
+  flex: none;
+  background: none;
+  border-color: transparent;
   color: var(--ink);
+  padding: 0 12px;
+}
+.tabs button:hover { background: none; color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+.tabs button.active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+  font-weight: 700;
 }
 
 .main {
   max-width: calc(1240px / var(--scale));
   margin: 0 auto;
-  padding: 10px 16px 32px;
+  padding: 0 16px 32px;
   transition: opacity 0.2s;
 }
 
 .footer {
   max-width: calc(1240px / var(--scale));
   margin: 0 auto;
-  padding: 8px 16px 40px;
+  padding: 16px 16px 40px;
+  border-top: 1.5px solid #fff;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 16px;

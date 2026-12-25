@@ -11,7 +11,7 @@ export default function LineChart({
   unit,
   goal,
   height = 220,
-  color = "#9fb2ff",
+  color = "#ffffff",
 }: {
   points: Point[];
   unit: string;
@@ -92,31 +92,31 @@ export default function LineChart({
       >
         <defs>
           <linearGradient id={`fill-${color.slice(1)}`} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor={color} stopOpacity="0.35" />
+            <stop offset="0" stopColor={color} stopOpacity="0.18" />
             <stop offset="1" stopColor={color} stopOpacity="0" />
           </linearGradient>
         </defs>
         {yTicks.map((v, i) => (
           <g key={i}>
-            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke="rgba(170,185,255,.1)" />
-            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#8e95b8">
+            <line x1={pad.l} x2={pad.l + iw} y1={y(v)} y2={y(v)} stroke="#262626" />
+            <text x={pad.l - 8} y={y(v) + 4} textAnchor="end" fontSize="11" fill="#8c8c8c">
               {v.toFixed(1)}
             </text>
           </g>
         ))}
         {goal != null && (
           <g>
-            <line x1={pad.l} x2={pad.l + iw} y1={y(goal)} y2={y(goal)} stroke="#7fe0b0" strokeDasharray="5 5" />
-            <text x={pad.l + iw} y={y(goal) - 6} textAnchor="end" fontSize="11" fill="#7fe0b0">
+            <line x1={pad.l} x2={pad.l + iw} y1={y(goal)} y2={y(goal)} stroke="#ffffff" strokeDasharray="5 5" />
+            <text x={pad.l + iw} y={y(goal) - 6} textAnchor="end" fontSize="11" fill="#ffffff">
               Goal {goal}
               {unit}
             </text>
           </g>
         )}
         <path d={area} fill={`url(#fill-${color.slice(1)})`} />
-        <path d={path} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+        <path d={path} fill="none" stroke={color} strokeWidth="2.5" strokeLinejoin="miter" strokeLinecap="square" />
         {points.map((p, i) => (
-          <circle key={p.date} cx={x(p.date)} cy={y(p.value)} r={hover === i ? 6 : points.length > 40 ? 0 : 3.5} fill={color} />
+          <circle key={p.date} cx={x(p.date)} cy={y(p.value)} r={hover === i ? 5 : points.length > 40 ? 0 : 3} fill="#000" stroke={color} strokeWidth="1.5" />
         ))}
         {xLabels.map((p, i) => (
           <text
@@ -124,7 +124,7 @@ export default function LineChart({
             x={x(p.date)}
             y={height - 8}
             fontSize="11"
-            fill="#8e95b8"
+            fill="#8c8c8c"
             textAnchor={points.length === 1 ? "middle" : i === 0 ? "start" : i === xLabels.length - 1 ? "end" : "middle"}
           >
             {fmtDate(p.date)}
@@ -140,9 +140,9 @@ export default function LineChart({
             left: Math.min(Math.max(x(hp.date) - 60, 0), w - 120),
             width: 120,
             textAlign: "center",
-            background: "rgba(10,13,30,.92)",
+            background: "#000",
             border: "1px solid var(--edge)",
-            borderRadius: 10,
+            borderRadius: 0,
             padding: "4px 8px",
             fontSize: 13,
             pointerEvents: "none",

@@ -30,7 +30,7 @@ function StreakRow({ s, compact }: { s: Streak; compact?: boolean }) {
         <div className="mono">{next - n} to go to {next} · best {best}{!compact && s.slips.length ? ` · ${s.slips.length} slips` : ""}</div>
         <div className="bar" style={{ height: 6, marginTop: 6 }}><b style={{ width: `${(n / next) * 100}%` }} /></div>
       </div>
-      <button onClick={slip} style={{ color: "var(--warm)", borderColor: "rgba(255,210,122,.35)", fontStyle: "italic", fontWeight: 700 }}>
+      <button onClick={slip} style={{ fontWeight: 700, textTransform: "uppercase", fontSize: 13 }}>
         Slipped
       </button>
       {!compact && <button className="ghost" onClick={remove} aria-label={`Delete ${s.name}`}>✕</button>}

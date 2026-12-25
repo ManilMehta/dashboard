@@ -38,7 +38,7 @@ export function WorkoutCounter() {
   return (
     <section className="card">
       <h2 className="label">
-        <span className="ico">🏋</span>Workouts
+        <span className="ico">▲</span>Workouts
         <span className="right">{new Date().getFullYear()}</span>
       </h2>
       <div className="row" style={{ justifyContent: "space-between", alignItems: "end" }}>
@@ -149,7 +149,7 @@ export function WorkoutsTab() {
             {weeks.map((w, i) => (
               <div key={i} style={{ flex: 1, display: "grid", gap: 6, justifyItems: "center", height: "100%", alignContent: "end" }}>
                 <span className="mono" style={{ fontSize: 12 }}>{w.n || ""}</span>
-                <div style={{ width: "100%", height: `${Math.max(4, (w.n / maxW) * 100)}px`, borderRadius: "6px 6px 3px 3px", background: i === 7 ? "var(--acc)" : "rgba(159,178,255,.3)" }} />
+                <div style={{ width: "100%", height: `${Math.max(4, (w.n / maxW) * 100)}px`, background: i === 7 ? "#fff" : "#000", border: "1.5px solid #fff" }} />
                 <span className="mono" style={{ fontSize: 11, whiteSpace: "nowrap" }}>{w.label}</span>
               </div>
             ))}

@@ -99,7 +99,7 @@ export function HabitsToday() {
               {on ? "✓" : ""}
             </button>
             <span style={{ flex: 1 }} className={on ? "done-text" : ""}>{h.name}</span>
-            {s > 0 && <span className="mono" style={{ color: "var(--warm)" }}>🔥 {s}</span>}
+            {s > 0 && <span className="tag">{s}d streak</span>}
           </div>
         );
       })}

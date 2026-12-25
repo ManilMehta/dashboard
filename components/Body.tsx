@@ -101,7 +101,7 @@ export function BodyCard() {
 
   return (
     <section className="card">
-      <h2 className="label"><span className="ico">⚖</span>Body<span className="right">last 30 days</span></h2>
+      <h2 className="label"><span className="ico">◆</span>Body<span className="right">last 30 days</span></h2>
       <div className="row" style={{ gap: 28, marginBottom: 12 }}>
         <div>
           <div style={{ font: "800 36px/1 var(--font-inter)" }}>
@@ -175,7 +175,7 @@ export function BodyTab() {
             <div className="mono">since start</div>
           </div>
         </div>
-        <LineChart points={pts} unit={u} goal={goal} height={280} color={metric === "weight" ? "#9fb2ff" : "#ffd27a"} />
+        <LineChart points={pts} unit={u} goal={goal} height={280} color={metric === "weight" ? "#ffffff" : "#bdbdbd"} />
       </section>
 
       <div className="c4 stack">
